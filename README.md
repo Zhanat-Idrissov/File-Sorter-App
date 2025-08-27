@@ -14,40 +14,40 @@
 
 ## Версии и технологии
 
-- **Java**: 17
-- **Система сборки**: Maven
-- **Сборка "fat" JAR**: maven-shade-plugin версии 3.5.1
-- **Зависимости**:
-<details> 
+<details>
 <summary>Показать зависимости</summary>
+
 ```xml
-<dependency>
-    <groupId>org.projectlombok</groupId>
-    <artifactId>lombok</artifactId>
-    <version>1.18.32</version>
-</dependency>
+<dependencies>
+    <dependency>
+        <groupId>org.projectlombok</groupId>
+        <artifactId>lombok</artifactId>
+        <version>1.18.32</version>
+    </dependency>
 
-<dependency>
-    <groupId>org.slf4j</groupId>
-    <artifactId>slf4j-api</artifactId>
-    <version>2.0.16</version>
-</dependency>
+    <dependency>
+        <groupId>org.slf4j</groupId>
+        <artifactId>slf4j-api</artifactId>
+        <version>2.0.16</version>
+    </dependency>
 
-<dependency>
-    <groupId>ch.qos.logback</groupId>
-    <artifactId>logback-classic</artifactId>
-    <version>1.5.18</version>
-</dependency>
+    <dependency>
+        <groupId>ch.qos.logback</groupId>
+        <artifactId>logback-classic</artifactId>
+        <version>1.5.18</version>
+    </dependency>
+</dependencies>
 ```
-</details>
+</details> 
+
 
 ---
 
 ## Особенности реализации
 
-- Для вещественных чисел используется тип `Double`, для большей точности и вместимости значений.
+- Для вещественных чисел используется примитивный тип `double`, для большей точности и вместимости значений. В списках применён класс-обёртка Double.
 - В корне проекта создана директория `inputDataFiles` с тестовыми файлами формата .txt для удобства тестирования.
-- Для организации файлов в корне проекта создана директория `outputDataFiles`, в которую, по умолчанию, будут создаваться файлы с отсортированными элементами.
+- Для организации файлов в корне проекта создана директория `outputDataFiles`, в которую по умолчанию будут создаваться файлы с отсортированными элементами.
 - Все сообщения логирования в приложении выводятся на английском языке. Это решение принято для обеспечения корректного отображения логов на всех системах без необходимости дополнительной настройки.
 - Передаваемые флаги командной строки (например, -o, -s, -f) не чувствительны к регистру — можно использовать как строчные, так и заглавные буквы (-S, -O и т.д.).
 
